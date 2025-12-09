@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sociología Jurídica - Bolivia</title>
+    <!-- Fuentes y Iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #0f172a; 
+            --secondary: #d4af37; /* Dorado */
+            --accent: #3b82f6; 
+            --bg: #f8fafc;
+            --text: #334155;
+            --white: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --gradient-header: linear-gradient(to right, #0f172a, #1e293b);
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #e2e8f0;
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--gradient-header);
+            color: var(--white);
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.3rem; 
+            letter-spacing: 0.5px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        /* Botones Header */
+        .nav-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 6px;
+            font-weight: 700;
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-btn:hover { background: var(--secondary); color: var(--primary); }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* --- CONTENEDOR DE SLIDES --- */
+        #main-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            overflow-y: auto; /* Scroll vertical si el contenido es largo */
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .slide {
+            display: none; /* Oculto por defecto */
+            width: 100%;
+            max-width: 1100px;
+            background: var(--white);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            border-top: 5px solid var(--secondary);
+            margin-bottom: 4rem; /* Espacio para scroll */
+            animation: fadeIn 0.5s;
+        }
+
+        /* Regla para mostrar slide activo */
+        .slide.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- TIPOGRAFÍA --- */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        h2 i { color: var(--secondary); }
+        p { line-height: 1.6; margin-bottom: 1rem; font-size: 1.1rem; text-align: justify; color: #475569; }
+
+        /* --- COMPONENTES ESPECÍFICOS --- */
+
+        /* 1. Acordeón (Slide 2, 9) */
+        .accordion { display: flex; flex-direction: column; gap: 10px; }
+        .acc-item { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #fff; }
+        .acc-header {
+            width: 100%; padding: 1rem 1.5rem; background: #f8fafc; border: none; text-align: left;
+            font-size: 1.05rem; font-weight: 600; color: var(--text); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; transition: background 0.3s;
+        }
+        .acc-header:hover { background: #eff6ff; }
+        .acc-header.active { background: var(--primary); color: white; }
+        .acc-body { display: none; padding: 1.5rem; background: #fff; border-top: 1px solid #f1f5f9; animation: slideDown 0.3s; }
+        .acc-body.show { display: block; }
+        @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+
+        /* 2. Flip Cards (Slide 3, 7) */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .flip-card { background-color: transparent; height: 300px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.6s; transform-style: preserve-3d;
+            box-shadow: var(--shadow); border-radius: 12px;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            border-radius: 12px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 1.5rem;
+        }
+        .flip-card-front { background: #fff; border: 1px solid #e2e8f0; }
+        .flip-card-back { background: var(--primary); color: white; transform: rotateY(180deg); overflow-y: auto; }
+        .flip-card-back p { color: #f8fafc; font-size: 0.9rem; text-align: center; }
+
+        /* 3. Tabs (Slide 5) */
+        .tab-wrapper { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+        .tab-header { display: flex; background: #f1f5f9; }
+        .tab-btn { 
+            flex: 1; padding: 1rem; border: none; background: transparent; cursor: pointer; 
+            font-size: 1.1rem; font-weight: 700; color: #64748b; transition: all 0.3s;
+        }
+        .tab-btn.active { background: #fff; color: var(--secondary); border-bottom: 3px solid var(--secondary); }
+        .tab-content { display: none; padding: 2rem; background: #fff; }
+        .tab-content.active { display: block; }
+
+        /* 4. Layout Puente (Slide 6) */
+        .bridge-layout { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-top: 2rem; }
+        .bridge-top { display: flex; gap: 2rem; justify-content: center; width: 100%; flex-wrap: wrap; }
+        .bridge-card { 
+            background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem; width: 300px;
+            text-align: center; box-shadow: var(--shadow);
+        }
+        .bridge-card.center { 
+            background: var(--primary); color: white; border: 2px solid var(--secondary); 
+            width: 400px; position: relative;
+        }
+        .bridge-card.center::before { /* Líneas conectoras visuales */
+            content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 20px; background: var(--secondary);
+        }
+
+        /* 5. Pirámide (Slide 8) */
+        .pyramid-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 2rem; }
+        .pyr-btn {
+            width: 100%; padding: 1rem; margin-bottom: 5px; border: none; color: white; font-weight: bold;
+            cursor: pointer; border-radius: 6px; transition: transform 0.2s; display: flex; justify-content: center; gap: 10px;
+        }
+        .pyr-btn:hover { transform: scale(1.02); }
+        .pyr-1 { width: 40%; background: #4f46e5; border-radius: 15px 15px 4px 4px; }
+        .pyr-2 { width: 70%; background: #9333ea; }
+        .pyr-3 { width: 100%; background: #059669; border-radius: 4px 4px 15px 15px; }
+        .pyr-content { display: none; width: 80%; background: #f8fafc; padding: 1rem; border: 1px solid #e2e8f0; margin-bottom: 10px; text-align: center; }
+        .pyr-content.show { display: block; }
+
+        /* 6. Mosaico Colorido (Slide 9) */
+        .mosaic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .color-card { padding: 1.5rem; border-radius: 8px; border-left: 5px solid; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .color-card:hover { transform: translateY(-5px); }
+        .cc-1 { border-color: #3b82f6; background: #eff6ff; } /* Azul */
+        .cc-2 { border-color: #ef4444; background: #fef2f2; } /* Rojo */
+        .cc-3 { border-color: #10b981; background: #ecfdf5; } /* Verde */
+        .cc-4 { border-color: #f59e0b; background: #fffbeb; } /* Amarillo */
+        .cc-5 { border-color: #8b5cf6; background: #f5f3ff; } /* Violeta */
+        .cc-6 { border-color: #ec4899; background: #fdf2f8; } /* Rosa */
+
+        /* 7. Versus (Slide 12) */
+        .versus-container { display: flex; gap: 1rem; align-items: stretch; margin-top: 1rem; }
+        .fighter { flex: 1; text-align: center; background: #fff; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 12px; }
+        .fighter img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #e2e8f0; margin-bottom: 1rem; }
+        .vs-middle { display: flex; align-items: center; justify-content: center; font-weight: 900; color: #ef4444; font-size: 1.5rem; }
+
+        /* Barra Progreso */
+        .progress-bar { height: 6px; background: var(--secondary); width: 0%; position: fixed; bottom: 0; left: 0; z-index: 200; transition: width 0.3s; }
+        
+        @media (max-width: 768px) {
+            .card-grid, .bridge-top, .mosaic-grid, .versus-container { flex-direction: column; display: flex; }
+            .pyr-1, .pyr-2, .pyr-3 { width: 100%; }
+            .bridge-card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-balance-scale"></i> Sociología Jurídica</h1>
+    <div class="controls">
+        <!-- Los eventos onclick llaman a funciones que ahora son globales en window -->
+        <button class="nav-btn" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i> Anterior</button>
+        <button class="nav-btn" onclick="moveSlide(1)">Siguiente <i class="fas fa-chevron-right"></i></button>
+    </div>
+</header>
+
+<div id="main-container">
+
+    <!-- SLIDE 1: PORTADA -->
+    <div class="slide active">
+        <div style="text-align: center; margin-top: 10vh;">
+            <i class="fas fa-university" style="font-size: 5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h1 style="font-size: 3rem; color: var(--primary); font-family: 'Playfair Display', serif;">Sociología Jurídica</h1>
+            <div style="width: 100px; height: 4px; background: var(--secondary); margin: 1.5rem auto;"></div>
+            <h3 style="font-size: 1.5rem; font-weight: 400; color: #475569;">Análisis de la realidad social-jurídica de Bolivia</h3>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: POR QUÉ ESTUDIAR (Acordeón) -->
+    <div class="slide">
+        <h2><i class="fas fa-question-circle"></i> 1. ¿Por qué estudiar sociología jurídica?</h2>
+        <div class="accordion">
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-exclamation-triangle" style="color:#ef4444; margin-right:10px"></i> Riesgo de Ignorar la Realidad</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p>Si ignoramos la realidad social, creamos leyes inaplicables. <strong>Ejemplo Bolivia:</strong> Prohibir comercio en calle fracasa si no se entiende la economía informal.</p></div>
+            </div>
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-glasses" style="color:var(--accent); margin-right:10px"></i> Visión Sociológica</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p>Ayuda a "aterrizar" el Derecho. Entender por qué comunidades indígenas prefieren su justicia. Agudiza la crítica: <em>¿A quién beneficia esta norma?</em></p></div>
+            </div>
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-wine-bottle" style="color:#d97706; margin-right:10px"></i> Mini-Caso: "Ley Seca"</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p>El legalista dice: "La ley prohíbe". El sociólogo pregunta: <strong>"¿Por qué siguen consumiendo?"</strong> (Costumbre, economía). Así se ajusta la estrategia.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: CONCEPTO (Flip Cards) -->
+    <div class="slide">
+        <h2><i class="fas fa-book-reader"></i> 2. Concepto de Sociología Jurídica</h2>
+        <p>Estudia el Derecho como fenómeno social vivo.</p>
+        <div class="card-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-quote-left" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h3>Definición</h3>
+                        <small style="color:#94a3b8"><i class="far fa-hand-pointer"></i> Clic para descubrir</small>
+                    </div>
+                    <div class="flip-card-back"><p>"Estudia el origen, aplicación, transformaciones, eficacia y relaciones entre Derecho y Sociedad".</p></div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-search" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>Objeto Real</h3>
+                        <small style="color:#94a3b8"><i class="far fa-hand-pointer"></i> Clic para descubrir</small>
+                    </div>
+                    <div class="flip-card-back"><p>No solo describe leyes. Estudia cómo nacen, si se cumplen (eficacia), y cómo operan jueces y policías en la realidad.</p></div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-project-diagram" style="font-size: 2.5rem; color: #10b981; margin-bottom: 1rem;"></i>
+                        <h3>Hecho Social</h3>
+                        <small style="color:#94a3b8"><i class="far fa-hand-pointer"></i> Clic para descubrir</small>
+                    </div>
+                    <div class="flip-card-back"><p>Las leyes son hechos sociales. Interactúan con costumbres y moral. ¿Por qué algunas costumbres se vuelven ley?</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: OBJETO (Doble Vía) -->
+    <div class="slide">
+        <h2><i class="fas fa-bullseye"></i> 3. Objeto de Estudio</h2>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+            <div style="background: #eff6ff; padding: 2rem; border-radius: 12px; text-align: center; width: 300px;">
+                <i class="fas fa-users" style="font-size: 3rem; color: var(--accent);"></i>
+                <h3 style="color: var(--accent);">SOCIEDAD</h3>
+                <p style="font-size:0.9rem">Factores económicos, culturales.</p>
+            </div>
+            <div style="font-size: 2rem; color: #94a3b8;"><i class="fas fa-exchange-alt"></i></div>
+            <div style="background: #fffbeb; padding: 2rem; border-radius: 12px; text-align: center; width: 300px;">
+                <i class="fas fa-gavel" style="font-size: 3rem; color: var(--secondary);"></i>
+                <h3 style="color: var(--secondary);">DERECHO</h3>
+                <p style="font-size:0.9rem">Normas e instituciones.</p>
+            </div>
+        </div>
+        <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-top: 2rem; text-align: center;">
+            <p style="margin:0"><strong>Ejemplo:</strong> Uso de Redes Sociales (Sociedad) <i class="fas fa-arrow-right"></i> Ley Delitos Informáticos (Derecho).</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: CONCEPCIONES (Tabs Dorados) -->
+    <div class="slide">
+        <h2><i class="fas fa-columns"></i> 4. Concepciones (Jean Carbonnier)</h2>
+        <div class="tab-wrapper">
+            <div class="tab-header">
+                <button class="tab-btn active" onclick="openTab(event, 'tab1')">Concepción Amplia</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab2')">Concepción Estricta</button>
+            </div>
+            <div id="tab1" class="tab-content active">
+                <h3 style="color:var(--secondary)">Enfoque Lato (Amplio)</h3>
+                <p>Estudia <strong>todos los fenómenos sociales</strong> con algún elemento de derecho.</p>
+                <p><i class="fas fa-ring" style="color:var(--secondary)"></i> <strong>Ejemplo Matrimonio:</strong> Estudia leyes civiles, pero también roles de género, celebraciones y costumbres.</p>
+            </div>
+            <div id="tab2" class="tab-content">
+                <h3 style="color:var(--primary)">Enfoque Estricto</h3>
+                <p>Se limita al núcleo del Derecho positivo (fenómenos primarios).</p>
+                <p><i class="fas fa-balance-scale" style="color:var(--primary)"></i> <strong>Ejemplo Juicio:</strong> Estudia Ley, Sentencia y Proceso. No entra a temas familiares salvo que estén en el expediente.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: RELACIÓN (Diseño Puente) -->
+    <div class="slide">
+        <h2><i class="fas fa-project-diagram"></i> 5. Relación con Sociología General</h2>
+        <div class="bridge-layout">
+            <div class="bridge-top">
+                <div class="bridge-card">
+                    <i class="fas fa-tools" style="font-size: 2rem; color: #64748b; margin-bottom: 1rem;"></i>
+                    <h3>Método</h3>
+                    <p>Usa las mismas herramientas: encuestas y estadísticas. La técnica es la misma, cambia el objeto.</p>
+                </div>
+                <div class="bridge-card">
+                    <i class="fas fa-language" style="font-size: 2rem; color: #64748b; margin-bottom: 1rem;"></i>
+                    <h3>Conceptos</h3>
+                    <p>Usa términos como <strong>Rol, Institución y Conflicto</strong>, pero aplicados a jueces y leyes.</p>
+                </div>
+            </div>
+            <div class="bridge-card center">
+                <i class="fas fa-bridge-water" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h3>El Puente</h3>
+                <p>Es la intersección: sin sociología no tiene método; sin derecho no entiende las normas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: DERECHO FENÓMENO SOCIAL (Flip Cards Iconos Jurídicos) -->
+    <div class="slide">
+        <h2><i class="fas fa-network-wired"></i> 6. El Derecho como Fenómeno Social</h2>
+        <p>Las leyes surgen y operan dentro de la sociedad.</p>
+        <div class="card-grid">
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-seedling" style="font-size: 2.5rem; color: #10b981; margin-bottom: 1rem;"></i>
+                        <h3>Origen</h3>
+                        <small>Clic para ver</small>
+                    </div>
+                    <div class="flip-card-back"><p>Las normas nacen de demandas sociales. Ej: Ley contra el feminicidio surgió por presión social.</p></div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-balance-scale" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h3>Reflejo</h3>
+                        <small>Clic para ver</small>
+                    </div>
+                    <div class="flip-card-back"><p>El Derecho es un espejo. Leyes de Madre Tierra reflejan la cosmovisión indígena.</p></div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-traffic-light" style="font-size: 2.5rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                        <h3>Impacto</h3>
+                        <small>Clic para ver</small>
+                    </div>
+                    <div class="flip-card-back"><p>La ley vive en la conducta. Un semáforo solo funciona si socialmente aceptamos obedecerlo.</p></div>
+                </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="fas fa-shopping-basket" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                        <h3>Vida Diaria</h3>
+                        <small>Clic para ver</small>
+                    </div>
+                    <div class="flip-card-back"><p>Investiga la cultura tributaria (¿por qué pagamos?) o el transporte. Todo está atravesado por normas.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: SISTEMAS (Pirámide) -->
+    <div class="slide">
+        <h2><i class="fas fa-layer-group"></i> 7. Sistemas Socioculturales</h2>
+        <p>La sociedad organizada. Clic en los niveles.</p>
+        <div class="pyramid-wrapper">
+            <button class="pyr-btn pyr-1" onclick="togglePyr(this)">MACROSISTEMA</button>
+            <div class="pyr-content"><p>Nivel Nacional. Sociedad boliviana, Constitución y leyes estatales.</p></div>
+            
+            <button class="pyr-btn pyr-2" onclick="togglePyr(this)">SISTEMA MEDIO</button>
+            <div class="pyr-content"><p>Región o Ciudad. Ej: Organización social de Cochabamba.</p></div>
+            
+            <button class="pyr-btn pyr-3" onclick="togglePyr(this)">MICROSISTEMA</button>
+            <div class="pyr-content"><p>Unidad Básica. Familia, comunidad rural o barrio.</p></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: CARACTERÍSTICAS (Mosaico Colorido) -->
+    <div class="slide">
+        <h2><i class="fas fa-cogs"></i> 8. Características del Sistema</h2>
+        <div class="mosaic-grid">
+            <div class="color-card cc-1"><h3>Interrelación</h3><p>Todo conectado. Economía afecta política.</p></div>
+            <div class="color-card cc-5"><h3>Estructura</h3><p>Roles y jerarquías. El derecho las regula.</p></div>
+            <div class="color-card cc-3"><h3>Metas</h3><p>Objetivos colectivos (Vivir Bien).</p></div>
+            <div class="color-card cc-2"><h3>Tensiones</h3><p>Conflictos internos fuerzan cambios.</p></div>
+            <div class="color-card cc-4"><h3>Retroalimentación</h3><p>El sistema se corrige (leyes nuevas).</p></div>
+            <div class="color-card cc-6"><h3>Cultura</h3><p>Normas morales, religiosas y jurídicas.</p></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: IMPORTANCIA (Acordeón con Iconos) -->
+    <div class="slide">
+        <h2><i class="fas fa-map-marked-alt"></i> 9. Importancia en Bolivia</h2>
+        <div class="accordion">
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-flag" style="color:var(--secondary); margin-right:10px"></i> a) Estado Plurinacional</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p style="padding:1.5rem">Vital para entender interacción entre justicia estatal e indígena.</p></div>
+            </div>
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-stethoscope" style="color:var(--accent); margin-right:10px"></i> b) Diagnóstico Real</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p style="padding:1.5rem">Entender mora judicial y corrupción con datos reales.</p></div>
+            </div>
+            <div class="acc-item">
+                <button class="acc-header" onclick="toggleAcc(this)">
+                    <span><i class="fas fa-fist-raised" style="color:#ef4444; margin-right:10px"></i> c) Cambio Social</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="acc-body"><p style="padding:1.5rem">Analizar cómo la movilización social genera nuevas leyes.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: MONISMO -->
+    <div class="slide">
+        <h2><i class="fas fa-balance-scale-left"></i> 10. Monismo Jurídico</h2>
+        <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+            <div style="flex:1; background:#fff; padding:2rem; border:1px solid #e2e8f0; border-radius:12px;">
+                <h3 style="color:var(--primary); margin-bottom:1rem;">Definición</h3>
+                <p>Existe <strong>un único sistema jurídico válido</strong> (Estado = Derecho). Niega la coexistencia de otros sistemas. Se basa en el Positivismo (Kelsen).</p>
+            </div>
+            <div style="flex:1; background:#fff; padding:2rem; border:1px solid #e2e8f0; border-radius:12px;">
+                <h3 style="color:#ef4444; margin-bottom:1rem;">Crítica</h3>
+                <p>Es <strong>etnocéntrico</strong>. Consideró "atrasado" al derecho indígena y justificó la asimilación forzosa.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: AUTORES -->
+    <div class="slide">
+        <h2><i class="fas fa-users"></i> 11. Autores (Versus)</h2>
+        <div class="versus-container">
+            <div class="fighter">
+                <img src="https://placehold.co/150x150/0f172a/FFF?text=Durkheim" alt="Durkheim">
+                <h3>Émile Durkheim</h3>
+                <p>"Derecho es un termómetro social."</p>
+            </div>
+            <div class="vs-middle">VS</div>
+            <div class="fighter">
+                <img src="https://placehold.co/150x150/3b82f6/FFF?text=Weber" alt="Weber">
+                <h3>Max Weber</h3>
+                <p>"Obedecemos por legitimidad."</p>
+            </div>
+        </div>
+        <div class="versus-container">
+            <div class="fighter">
+                <img src="https://placehold.co/150x150/d4af37/FFF?text=Ehrlich" alt="Ehrlich">
+                <h3>Eugen Ehrlich</h3>
+                <p>"Derecho Vivo: Está en la calle."</p>
+            </div>
+            <div class="vs-middle">VS</div>
+            <div class="fighter">
+                <img src="https://placehold.co/150x150/555/FFF?text=Luhmann" alt="Luhmann">
+                <h3>Niklas Luhmann</h3>
+                <p>"Sistemas: Reduce complejidad."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: COMENTARIOS -->
+    <div class="slide">
+        <div style="text-align: center; margin-top: 20vh;">
+            <h1 style="color: var(--primary); font-size: 3.5rem; letter-spacing: 3px;">....COMENTARIOS...</h1>
+            <button class="nav-btn" onclick="goToSlide(0)" style="margin: 3rem auto; display: inline-flex;">
+                <i class="fas fa-redo"></i> Volver al Inicio
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<script>
+    // ---- LÓGICA DE NAVEGACIÓN GLOBAL ----
+    
+    // Variables
+    var currentSlide = 0;
+    var slides = document.querySelectorAll('.slide');
+    var progressBar = document.getElementById('progressBar');
+
+    // Inicializar (Mostrar primera diapositiva)
+    function init() {
+        showSlide(0);
+    }
+
+    // Cambiar de Slide
+    window.showSlide = function(index) {
+        // Validar límites
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+        
+        currentSlide = index;
+
+        // Ocultar todas
+        for (var i = 0; i < slides.length; i++) {
+            slides[i].classList.remove('active');
+        }
+
+        // Mostrar la actual
+        slides[currentSlide].classList.add('active');
+        
+        // Scroll al principio del contenedor
+        var container = document.getElementById('main-container');
+        if(container) container.scrollTop = 0;
+
+        // Actualizar barra de progreso
+        if(progressBar) {
+            var percentage = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+    };
+
+    // Wrappers para botones
+    window.moveSlide = function(direction) {
+        showSlide(currentSlide + direction);
+    };
+
+    window.goToSlide = function(index) {
+        showSlide(index);
+    };
+
+    // ---- INTERACTIVIDAD ----
+
+    // Acordeón
+    window.toggleAcc = function(btn) {
+        var body = btn.nextElementSibling;
+        btn.classList.toggle('active');
+        body.classList.toggle('show');
+    };
+
+    // Pirámide
+    window.togglePyr = function(btn) {
+        var content = btn.nextElementSibling;
+        content.classList.toggle('show');
+    };
+
+    // Pestañas (Tabs)
+    window.openTab = function(evt, tabId) {
+        // Encontrar el contenedor padre
+        var wrapper = evt.currentTarget.closest('.tab-wrapper');
+        
+        // Ocultar todos los contenidos y desactivar botones
+        var contents = wrapper.querySelectorAll('.tab-content');
+        for(var i=0; i<contents.length; i++) {
+            contents[i].classList.remove('active');
+        }
+        
+        var btns = wrapper.querySelectorAll('.tab-btn');
+        for(var j=0; j<btns.length; j++) {
+            btns[j].classList.remove('active');
+        }
+
+        // Activar el seleccionado
+        wrapper.querySelector('#'+tabId).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    };
+
+    // Soporte Teclado
+    document.addEventListener('keydown', function(e) {
+        if(e.key === 'ArrowRight') moveSlide(1);
+        if(e.key === 'ArrowLeft') moveSlide(-1);
+    });
+
+    // Arrancar
+    init();
+
+</script>
+
+</body>
+</html>
+```
